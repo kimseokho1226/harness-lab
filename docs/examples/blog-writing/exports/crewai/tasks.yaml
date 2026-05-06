@@ -1,0 +1,15 @@
+research_task:
+  description: Research the topic, collect trustworthy evidence, and prepare concise notes.
+  agent: researcher
+
+structure_task:
+  description: Build a beginner-friendly outline from the research notes.
+  agent: structurer
+
+draft_task:
+  description: Write the first draft using the outline and research notes.
+  agent: writer
+
+review_task:
+  description: Review the draft for accuracy, clarity, and missing explanations.
+  agent: reviewer

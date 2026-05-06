@@ -1,6 +1,6 @@
 # 산출물 템플릿
 
-이 문서는 실제 `.claude` 파일이나 하네스 청사진을 작성할 때 사용한다. 프로젝트의 기존 규칙이 있으면 기존 규칙을 우선한다.
+이 문서는 플랫폼 중립 하네스 문서나 하네스 청사진을 작성할 때 사용한다. 프로젝트의 기존 규칙이 있으면 기존 규칙을 우선한다.
 
 ## 하네스 청사진
 
@@ -39,9 +39,6 @@
 
 ### Orchestrator 흐름
 
-- Orchestrator Skill 이름: `{하네스-이름}-orchestrator`
-- Orchestrator Skill 위치: `.claude/skills/{하네스-이름}-orchestrator/SKILL.md`
-
 1.
 2.
 3.
@@ -55,7 +52,81 @@
 | 실패 위험 |  |  |
 ```
 
-## `.claude/agents/{agent-name}.md`
+## 공통 하네스 원본
+
+```md
+## Harness Core
+
+### Goal
+
+- 
+
+### Final Output
+
+- 
+
+### Human Workflow
+
+1.
+2.
+3.
+
+### Team Pattern
+
+- Pattern:
+- Why:
+
+### Agents
+
+| Agent | Responsibility | Input | Output | Must Avoid |
+| --- | --- | --- | --- | --- |
+|  |  |  |  |  |
+
+### Skills
+
+| Skill | Used By | Procedure Summary | Quality Bar |
+| --- | --- | --- | --- |
+|  |  |  |  |
+
+### Orchestrator
+
+1.
+2.
+3.
+
+### Test Prompts
+
+| Type | Prompt | Expected Result |
+| --- | --- | --- |
+| Normal |  |  |
+| Ambiguous |  |  |
+| Risky |  |  |
+```
+
+## export 메모
+
+```md
+## Export Targets
+
+- Docs:
+- Claude Code:
+- CrewAI:
+
+## Export Notes
+
+- 어떤 형식까지 실제 파일로 만들지:
+- 공통으로 유지해야 할 Agent 책임:
+- export마다 달라질 수 있는 파일 구조:
+```
+
+## Agent 문서 예시
+
+기본 예시는 문서 중심 구조로 적는다.
+
+경로 예시:
+
+- Codex 스타일: `docs/harness/agents/{agent-name}.md`
+- Claude Code 스타일: `.claude/agents/{agent-name}.md`
 
 ```md
 ---
@@ -91,7 +162,12 @@ tools: Read, Grep, Glob
 - 확인하지 않은 사실을 단정하지 않습니다.
 ```
 
-## `.claude/skills/{skill-name}/SKILL.md`
+## Skill 문서 예시
+
+경로 예시:
+
+- Codex 스타일: `docs/harness/skills/{skill-name}.md`
+- Claude Code 스타일: `.claude/skills/{skill-name}/SKILL.md`
 
 ````md
 ---
@@ -135,11 +211,14 @@ description: 이 Skill이 필요한 상황과 트리거를 구체적으로 적�
 - 다음 단계에서 바로 사용할 수 있어야 한다.
 ````
 
-## `.claude/skills/{harness-name}-orchestrator/SKILL.md`
+## Orchestrator 문서 예시
 
-Orchestrator 역할을 하는 Skill은 폴더명과 frontmatter `name`이 반드시 `-orchestrator`로 끝나야 한다. 일반 작업 Skill에는 이 접미사를 쓰지 않는다.
+경로 예시:
 
-```md
+- Codex 스타일: `docs/harness/skills/{orchestrator-name}.md`
+- Claude Code 스타일: `.claude/skills/{orchestrator-name}/SKILL.md`
+
+````md
 ---
 name: example-orchestrator
 description: 여러 Agent와 Skill을 순서대로 묶어 하나의 하네스 실행 흐름을 만들 때 사용한다.
@@ -178,41 +257,7 @@ description: 여러 Agent와 Skill을 순서대로 묶어 하나의 하네스 �
 - 중간 산출물이 다음 단계에서 쓰기 어렵다면 해당 단계만 다시 수행한다.
 - 품질 기준을 통과하지 못하면 수정 목록을 먼저 제시한다.
 ```
-
-## `CLAUDE.md` 포인터
-
-```md
-# Project Harness
-
-이 프로젝트에는 Claude Code용 하네스가 있습니다.
-
-## 주요 위치
-
-- 실행 스킬: `.claude/skills/`
-- Agent: `.claude/agents/`
-- 중간 산출물: `artifacts/`
-
-## 자연어 라우팅
-
-사용자가 스킬명을 직접 입력하지 않아도 이 하네스의 업무로 판단되면 `{harness-name}-orchestrator`를 먼저 사용한다.
-
-예:
-
-- "{업무} 계획을 만들어줘"
-- "{업무} 초안을 정리해줘"
-- "{업무}를 역할별로 나눠서 진행해줘"
-- "{업무} 결과를 검토하고 개선해줘"
-
-## 사용 흐름
-
-1. 자연어 요청이 이 하네스의 범위에 들어오면 `{harness-name}-orchestrator`를 우선 실행한다.
-2. Orchestrator가 필요한 Agent와 작업 Skill을 선택한다.
-3. 사용자가 특정 Agent나 작업 Skill을 직접 지정한 경우에만 해당 구성요소를 바로 사용한다.
-4. 범위가 애매하면 한 가지 확인 질문을 먼저 한다.
-5. 결과는 `artifacts/`에 남기고, 검토 후 다음 단계로 넘긴다.
-```
-
-`CLAUDE.md`가 이미 프로젝트 전체 규칙으로 쓰이고 있다면, 기존 내용을 지우지 말고 하네스 위치와 자연어 라우팅을 가리키는 짧은 섹션만 추가한다.
+````
 
 ## 개선 기록
 
@@ -234,58 +279,36 @@ description: 여러 Agent와 Skill을 순서대로 묶어 하나의 하네스 �
 ````md
 ## 이 하네스 사용 방법
 
-### 1. 자연어로 요청합니다
-
-생성된 `CLAUDE.md`에는 자연어 요청을 Orchestrator Skill로 연결하는 규칙이 들어 있습니다. 그래서 스킬명을 외우지 않아도 아래처럼 평소 말하듯 요청할 수 있습니다.
+### 1. 먼저 Orchestrator Skill을 실행합니다
 
 ```text
-{사용자의 실제 요청}
+{orchestrator-skill-name} 문서를 기준으로 {사용자의 실제 요청}을 진행해줘.
 ```
-
-### 2. 필요하면 Orchestrator Skill을 직접 실행합니다
-
-```text
-/trip-planning-orchestrator {사용자의 실제 요청}
-```
-
-위 예시의 `trip-planning-orchestrator`는 실제 하네스 이름에 맞게 바꾼다. 단, 이름은 반드시 `-orchestrator`로 끝나야 한다.
 
 Orchestrator는 여러 Agent와 Skill의 순서를 묶는 입구입니다. 처음에는 개별 Agent를 직접 부르기보다 Orchestrator를 통해 실행하는 편이 안전합니다.
 
-### 3. 필요할 때 특정 Agent를 직접 호출합니다
+### 2. 필요할 때 특정 Agent를 직접 호출합니다
 
 ```text
-{agent-name} subagent를 사용해서 {맡길 작업}을 수행합니다.
+{agent-name} 역할로 {맡길 작업}을 수행해줘.
 ```
 
-Claude Code에서 `@` 멘션을 사용할 수 있다면 아래처럼 더 명확하게 지정할 수 있습니다.
+### 3. Agent가 Skill을 항상 알아야 할 때
 
-```text
-@agent-{agent-name} {맡길 작업}
-```
-
-### 4. 새 Agent가 보이지 않으면 확인합니다
-
-```text
-/agents
-```
-
-직접 파일을 추가한 직후에는 세션을 새로 열어야 보일 수 있습니다.
-
-### 5. Agent가 Skill을 항상 알아야 할 때
-
-Subagent는 메인 대화의 Skill을 자동으로 모두 물려받지 않습니다. 특정 Agent가 특정 Skill을 항상 사용해야 한다면 Agent 파일의 frontmatter에 적습니다.
+특정 Agent가 특정 Skill을 항상 사용해야 한다면 Agent 문서 안에 연결 관계를 적습니다.
 
 ```md
 ---
 name: {agent-name}
 description: {언제 이 Agent를 써야 하는지}
-skills:
-  - {skill-name}
 ---
+
+## 항상 참고할 Skill
+
+- {skill-name}
 ```
 
-### 6. 테스트하고 개선합니다
+### 4. 테스트하고 개선합니다
 
 정상 사례, 애매한 사례, 실패 위험 사례를 각각 실행하고 개선 기록에 남깁니다.
 ````

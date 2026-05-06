@@ -1,25 +1,43 @@
 ---
 name: harness-lab
-description: Claude Code 전용 교육용 하네스 실습 스킬. 일상 업무, 학습 과제, 문서 작업, 작은 개발 프로젝트를 하네스 구조로 바꾸도록 돕는다. 사용자가 하네스 엔지니어링을 연습하거나, 이해하기 쉬운 에이전트 팀을 설계하거나, 일을 Agent/Skill/Orchestrator/Test/Evolution 구조로 풀어보거나, Claude Code 프로젝트의 .claude/agents, .claude/skills, CLAUDE.md 기반 실행 하네스를 생성 또는 점검하거나, 하네스 개념을 일상 예시와 연결하고 싶어 할 때 사용한다.
+description: Codex, Claude Code, CrewAI 같은 여러 실행 환경을 관통하는 교육용 하네스 실습 스킬. 일상 업무, 학습 과제, 문서 작업, 작은 개발 프로젝트를 공통 하네스 구조로 바꾸고, 그 설계를 플랫폼별 산출물로 내보내도록 돕는다. 사용자가 하네스 엔지니어링을 연습하거나, 이해하기 쉬운 에이전트 팀을 설계하거나, 일을 Agent/Skill/Orchestrator/Test/Evolution 구조로 풀어보거나, 현재 작업 공간에 맞는 실행 하네스를 생성 또는 점검하거나, 하네스 개념을 일상 예시와 연결하고 싶어 할 때 사용한다.
 ---
 
 # Harness Lab
 
 ## 역할
 
-이 스킬은 사용자의 일을 Claude Code 하네스 구조로 바꾸는 과정을 안내한다. 목표는 완벽한 자동 생성기가 아니라, 사용자가 Agent, Skill, Orchestrator, Test, Evolution의 의미를 실제 작업 안에서 이해하게 돕는 것이다.
+이 스킬은 사용자의 일을 플랫폼에 독립적인 하네스 구조로 먼저 바꾸고, 필요하면 그 설계를 각 플랫폼 형식으로 내보내는 과정을 안내한다. 목표는 완벽한 자동 생성기가 아니라, 사용자가 Agent, Skill, Orchestrator, Test, Evolution의 의미를 실제 작업 안에서 이해하게 돕는 것이다.
 
 항상 교육용 톤을 유지한다. 어려운 용어는 먼저 일상 언어로 풀고, 그 다음 실제 파일 구조나 실행 절차로 연결한다.
+
+## 하네스의 본질
+
+하네스는 AI에게 일관된 행동 패턴(규약)을 부여하는 문서 구조다.
+규약이 없으면 AI는 매번 다른 방식으로 일한다. 하네스는 "이렇게 생각하고, 이렇게 행동하라"는 약속을 문서로 고정한다.
+
+처음 접하는 사람에게는 이 본질을 먼저 설명한다.
+
+> "하네스는 AI를 더 똑똑하게 만드는 게 아니라, 더 일관되게 만드는 것이다."
+
+하네스를 설계할 때는 아래 4원칙을 먼저 확인한다 (Karpathy 원칙):
+
+1. **Think Before Coding** — 청사진 먼저, 파일은 나중에. 계획을 먼저 세우고 승인받는다.
+2. **Simplicity First** — 더 단순한 방법이 있는가? 하네스가 복잡도를 높인다면 쓰지 않는다.
+3. **Surgical Changes** — 꼭 필요한 것만 바꾼다. 기존 파일을 덮어쓰지 않고 최소한으로 수정한다.
+4. **Goal-Driven Execution** — 최종 목표를 항상 기억한다. 구조를 만드는 것이 목표가 되지 않도록 한다.
 
 ## 기본 원칙
 
 - Phase 이름과 번호는 항상 Phase 0부터 Phase 7까지로 고정한다.
 - 처음 접하는 사람에게는 파일보다 역할과 흐름을 먼저 설명한다.
 - 파일 구조를 보여줄 때는 왜 그 파일이 필요한지 함께 설명한다.
-- 기존 `.claude/agents`, `.claude/skills`, `CLAUDE.md`가 있으면 먼저 읽고, 덮어쓰기 전에 변경 범위를 분명히 한다.
-- 실행 하네스 생성 시에는 Claude Code 프로젝트의 `.claude/agents`, `.claude/skills`, `CLAUDE.md` 포인터를 기준으로 구성한다.
-- 실행 하네스를 만들 때 `CLAUDE.md`에는 자연어 라우팅 규칙을 남긴다. 사용자가 스킬명을 직접 입력하지 않아도 해당 하네스의 업무로 판단되면 `{하네스-이름}-orchestrator`를 먼저 사용하도록 안내한다.
-- Orchestrator 역할을 하는 Skill은 폴더명과 frontmatter `name`이 반드시 `-orchestrator`로 끝나야 한다. 예: `.claude/skills/trip-planning-orchestrator/SKILL.md`.
+- 하네스가 오히려 복잡도를 높인다면 쓰지 않는다. 가장 단순한 구조가 먼저다 (Simplicity First).
+- 새 Agent, Skill, Orchestrator를 추가하기 전에 "이것 없이도 목표에 도달할 수 있는가?"를 먼저 묻는다.
+- 기존 작업 규칙, 스킬 문서, 에이전트 문서, 실행 메모가 있으면 먼저 읽고 덮어쓰기 전에 변경 범위를 분명히 한다.
+- 먼저 공통 하네스 원본을 만든 뒤 export 대상을 고른다.
+- 실행 하네스 생성 시에는 현재 플랫폼의 작업 공간 구조와 문서 관례를 기준으로 export를 구성한다.
+- Orchestrator 역할을 하는 Skill은 폴더명과 frontmatter `name`이 반드시 `-orchestrator`로 끝나야 한다. 예: `claude/skills/trip-planning-orchestrator/SKILL.md`.
 - 일반 작업 Skill에는 `-orchestrator` 접미사를 쓰지 않는다. 이 접미사는 전체 흐름을 묶는 입구 Skill에만 사용한다.
 
 ## 진행 방식
@@ -39,15 +57,18 @@ description: Claude Code 전용 교육용 하네스 실습 스킬. 일상 업무
 
 ## 사용 경로
 
-사용자의 요청은 승인 기반 2단계 흐름으로 처리한다.
+사용자의 요청은 승인 기반 3단계 흐름으로 처리한다.
 
 - 의견, 구성, 방향을 물으면 설계 의견과 예시를 중심으로 답한다.
 - "하네스를 만들어줘", "설계해줘", "구성해줘" 같은 기본 요청은 먼저 청사진을 만든다.
 - 청사진 응답을 시작할 때는 "청사진부터 만들겠습니다"처럼 자연스럽게 말한다. "이번에는 실제 파일을 만들지 않고" 같은 방어적인 표현은 쓰지 않는다.
 - 청사진에는 사람의 작업 절차, Agent 역할표, Skill 목록, Orchestrator 흐름, 테스트 프롬프트를 포함한다.
-- 청사진 끝에는 "이 구조로 실행 가능한 하네스를 구성해드릴까요?"처럼 자연스러운 표현으로 사용자 승인을 요청한다.
-- 사용자가 "좋아", "진행해", "이 구조로 만들어줘", "실제로 사용할 수 있게 만들어줘"처럼 승인하면 실행 하네스 생성으로 넘어간다.
-- 실행 하네스 생성 단계에서는 사용자가 내부 파일 구조나 스킬명을 직접 말하지 않아도 의도를 판단한다. 기존 `.claude/agents`, `.claude/skills`, `CLAUDE.md`를 확인한 뒤 필요한 Agent, Skill, 오케스트레이터 초안과 `CLAUDE.md` 포인터를 만들고, 자연어 요청이 오케스트레이터로 이어지는 사용 흐름을 안내한다.
+- 청사진 끝에는 "이 구조로 공통 하네스 원본을 정리해드릴까요?"처럼 다음 단계를 안내한다.
+- 사용자가 "좋아", "진행해", "이 구조로 만들어줘", "실제로 사용할 수 있게 만들어줘"처럼 승인하면 공통 하네스 원본 정리로 넘어간다.
+- 공통 하네스 원본 단계에서는 Goal, Human Workflow, Team Pattern, Agents, Skills, Orchestrator, Test, Evolution을 하나의 기준 문서로 묶는다.
+- export 단계에서는 사용자가 원하는 대상을 고른다. 예: Docs, Claude Code, Codex, CrewAI.
+- 실행 하네스 생성 단계에서는 사용자가 내부 파일 구조를 직접 말하지 않아도 의도를 판단한다. 기존 작업 문서, 규칙 파일, 관련 디렉터리를 확인한 뒤 필요한 Agent 문서, Skill 문서, 오케스트레이터 초안, 테스트 문서를 만들고 생성된 하네스를 어떻게 실행할지 안내한다.
+- 플랫폼별 디렉터리 예시는 필요할 때만 제시한다. Claude Code에서는 `.claude` 구조, Codex에서는 `.agents/skills` 구조, CrewAI에서는 Python 프로젝트 구조를 예시로 사용할 수 있다.
 - 기존 하네스 개선을 원하면 먼저 현재 구조, 중복, 빠진 테스트, 문서 드리프트를 점검한다.
 
 ## 핵심 용어
@@ -67,8 +88,10 @@ description: Claude Code 전용 교육용 하네스 실습 스킬. 일상 업무
 - `references/phase-guide.md`: Phase 0-7의 질문, 산출물, 점검 기준이 필요할 때
 - `references/everyday-examples.md`: 일상 업무 예시가 필요할 때
 - `references/pattern-catalog.md`: 팀 패턴을 골라야 할 때
-- `references/templates.md`: Claude Code용 `.claude` 파일 초안이 필요할 때
+- `references/templates.md`: 플랫폼 중립 하네스 문서 초안이 필요할 때
 - `references/testing-improvement.md`: 테스트 프롬프트, 비교 실험, 개선 기록이 필요할 때
+- `../../docs/core-model.md`: 공통 하네스 원본의 필드를 확인할 때
+- `../../docs/export-targets.md`: export 대상을 고를 때
 
 ## 품질 기준
 
@@ -78,10 +101,10 @@ description: Claude Code 전용 교육용 하네스 실습 스킬. 일상 업무
 - 각 Skill에는 트리거, 절차, 산출물 형식, 품질 체크를 포함한다.
 - Orchestrator에는 작업 순서, 파일 기반 산출물, 실패 시 재시도 또는 사람 확인 조건을 포함한다.
 - Orchestrator Skill 이름은 `{하네스-이름}-orchestrator` 형식으로 만든다.
-- `CLAUDE.md`에는 자연어 요청을 Orchestrator Skill로 우선 연결하는 규칙과 예시를 포함한다.
-- Claude Code용 `.claude` 파일을 만들면, 자연어 요청 예시를 먼저 남기고 필요한 경우 직접 호출 예시를 함께 남긴다.
+- 플랫폼에 맞는 하네스 문서를 만들면, 생성된 Agent와 Skill을 어떻게 활용하는지 사용 예시를 함께 남긴다.
+- 특정 역할이 특정 매뉴얼을 항상 참조해야 한다면 Agent 문서 안에 연결 관계를 분명히 적는다.
+- export가 달라도 Agent 책임과 테스트 기준은 크게 흔들리지 않게 유지한다.
 - 실행 하네스를 만들면, 생성된 파일의 역할을 팀원 카드, 작업 매뉴얼, 전체 진행표, 프로젝트 안내판처럼 일상 언어로 함께 설명한다.
-- 특정 subagent가 특정 Skill을 항상 알아야 한다면 Agent frontmatter의 `skills` 필드를 제안한다.
 - 테스트는 최소 3개를 만든다: 정상 사례, 애매한 사례, 실패하기 쉬운 사례.
 - 마지막에는 사용자가 자기 일에 적용할 수 있는 작은 다음 행동을 제안한다.
 

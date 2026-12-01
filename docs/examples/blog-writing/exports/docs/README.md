@@ -4,7 +4,7 @@
 
 ## 포함 문서
 
-- [blueprint.md](C:\Users\ksh12\universal-harness-lab\docs\examples\blog-writing\blueprint.md)
+- [blueprint.md](C:\Users\kimseokho\universal-harness-lab\docs\examples\blog-writing\blueprint.md)
 - 역할표
 - 테스트 프롬프트
 - 개선 기록

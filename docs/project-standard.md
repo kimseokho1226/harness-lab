@@ -14,8 +14,8 @@
 ### 1. 전역 공통판
 
 - 위치 예시:
-  - `C:\Users\ksh12\universal-harness-lab`
-  - `C:\Users\ksh12\.codex\skills\harness-lab`
+  - `C:\Users\kimseokho\universal-harness-lab`
+  - `C:\Users\kimseokho\.codex\skills\harness-lab`
 
 역할:
 - 하네스 개념

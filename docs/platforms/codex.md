@@ -10,11 +10,11 @@ Copy-Item -Recurse -Force `
   "$HOME\.codex\skills\"
 ```
 
-예를 들어 이 저장소를 `C:\Users\ksh12\universal-harness-lab`에 클론했다면:
+예를 들어 이 저장소를 `C:\Users\kimseokho\universal-harness-lab`에 클론했다면:
 
 ```powershell
 Copy-Item -Recurse -Force `
-  "C:\Users\ksh12\universal-harness-lab\skills\harness-lab" `
+  "C:\Users\kimseokho\universal-harness-lab\skills\harness-lab" `
   "$HOME\.codex\skills\"
 ```
 

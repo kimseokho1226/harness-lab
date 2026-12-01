@@ -4,11 +4,11 @@
 
 ## 포함된 템플릿
 
-- [project-harness-readme-template.md](C:\Users\ksh12\universal-harness-lab\docs\templates\project-harness-readme-template.md)
-- [current-work-template.md](C:\Users\ksh12\universal-harness-lab\docs\templates\current-work-template.md)
-- [handoff-template.md](C:\Users\ksh12\universal-harness-lab\docs\templates\handoff-template.md)
-- [work-brief-template.md](C:\Users\ksh12\universal-harness-lab\docs\templates\work-brief-template.md)
-- [failure-tag-template.md](C:\Users\ksh12\universal-harness-lab\docs\templates\failure-tag-template.md)
+- [project-harness-readme-template.md](C:\Users\kimseokho\universal-harness-lab\docs\templates\project-harness-readme-template.md)
+- [current-work-template.md](C:\Users\kimseokho\universal-harness-lab\docs\templates\current-work-template.md)
+- [handoff-template.md](C:\Users\kimseokho\universal-harness-lab\docs\templates\handoff-template.md)
+- [work-brief-template.md](C:\Users\kimseokho\universal-harness-lab\docs\templates\work-brief-template.md)
+- [failure-tag-template.md](C:\Users\kimseokho\universal-harness-lab\docs\templates\failure-tag-template.md)
 
 ## 권장 사용 순서
 

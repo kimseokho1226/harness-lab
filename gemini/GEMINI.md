@@ -4,7 +4,7 @@
 
 ## 공통 원본
 
-- 마스터: `C:\Users\ksh12\universal-harness-lab\` (Windows)
+- 마스터: `C:\Users\kimseokho\universal-harness-lab\` (Windows)
 - 미러: `~/universal-harness-lab/` (NAS)
 - harness-lab 스킬 본체: `claude/skills/harness-lab/SKILL.md`
 - 메타 문서: `docs/{core-model.md, project-standard.md, export-targets.md, platforms/}`
@@ -13,7 +13,7 @@ Gemini CLI는 표준상 `.gemini/skills/` 디렉터리를 인식하지 않으므
 
 ## 프로젝트 진입 시 읽기 순서
 
-1. `C:\Users\ksh12\universal-harness-lab\docs\project-standard.md` (있으면)
+1. `C:\Users\kimseokho\universal-harness-lab\docs\project-standard.md` (있으면)
 2. 프로젝트 `README.md`
 3. 프로젝트 `docs/harness/README.md` (있으면)
 4. 프로젝트 `docs/harness/current-work.md` (있으면)
@@ -44,4 +44,4 @@ Gemini CLI는 표준상 `.gemini/skills/` 디렉터리를 인식하지 않으므
 
 - Gemini는 GEMINI.md 한 파일만 자동 컨텍스트로 사용한다 (Claude Code의 CLAUDE.md, Codex의 AGENTS.md와 같은 역할).
 - 별도 skills/agents 디렉터리 발견 메커니즘이 표준에 없으므로, 작업이 깊어지면 universal-harness-lab의 공통 원본을 명시적으로 읽도록 요청한다.
-- 본인 사용처: Windows `C:\Users\ksh12\.gemini\GEMINI.md`, NAS `~/.gemini/GEMINI.md` 두 위치에 부트스트랩으로 미러된다.
+- 본인 사용처: Windows `C:\Users\kimseokho\.gemini\GEMINI.md`, NAS `~/.gemini/GEMINI.md` 두 위치에 부트스트랩으로 미러된다.
